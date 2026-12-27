@@ -357,11 +357,14 @@ footer a{color:var(--shell)}
 </style>
 <!-- metrika:start -->
 <script>
+// свои заходы (Марк, Катя) не считаем: включается на странице /me/
+var crewMe=false;try{crewMe=localStorage.getItem('crew_me')==='1'}catch(e){}
+if(crewMe){window.ym=function(){var c=arguments[arguments.length-1];if(typeof c==='function')c()}}else{
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
 for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
 (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115147174","ym");
-ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});}
 (function(){
   var ID=115147174, p=location.pathname.replace(/^\/|\/$/g,''), lang=/(^|\/)en(\/|$)/.test(p)?'en':'ru';
   var tour=p.replace(/(^|\/)en$/,'').replace(/\/en\//,'/')||'hub';
@@ -406,7 +409,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
       <a href="#route">Route</a>
       <a href="#villas">Villas</a>
       <a href="#price">Price</a>
-      <a href="#organizer">Hosts</a>
+      <a href="#organizer">Host</a>
       <a href="#book" class="cta">Book</a>
     </nav>
   </div>
@@ -627,6 +630,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
     <div class="sec-head">
       <h2>Where we stay</h2>
       <p>Two villas, because Cape Town has many faces. First quiet and the beach in the north, then the trendiest area at the foot of the mountains. That way the city opens up completely. In both villas we stay two to a room.</p>
+      <p class="villa-note" style="font-size:14px">The photos show the villas we stayed in last year. This time the villa may be different, but the quality and comfort will be the same.</p>
     </div>
 
     <div class="villa v1">
@@ -675,6 +679,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
           <li>Route planning</li>
           <li>Accommodation in two villas</li>
           <li>Car rental and all transfers along the route</li>
+          <li>Table Mountain by cable car</li>
           <li>Yacht, Aquila safari, Kirstenbosch garden, Cape of Good Hope</li>
           <li>Help with preparation: tickets, packing, insurance</li>
           <li>Photos and videos from the trip</li>
@@ -711,20 +716,10 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
         <p>By profession I’m an IT product manager. But one day I noticed something amazing: however busy I was, travel always helped me breathe out and feel the taste of life again. That’s how it became an essential part of it.</p>
       </div>
     </div>
-    <div class="org">
-      <div class="org-ph"><img src="../assets/img/katya-round.webp" alt="Katya, trip host" loading="lazy"></div>
-      <div>
-        <h2>Katya</h2>
-        <p class="org-role">Host, author of the blog <a href="https://instagram.com/osssipskeka" target="_blank" rel="noopener">@osssipskeka</a></p>
-        <p>What I value most is the company. I love being surrounded by laughter and smiles, and even more, being the reason for them. The atmosphere in the group matters most to me, so I run a few everyone’s-favourite activities to help us get to know each other. That’s what turns us into friends and truly brings us together.</p>
-        <p>I’m a marketer by profession, and on the trip I take care of every detail so all you have to do is relax.</p>
-        <p>I have lots of hobbies, and I approach life with real passion and curiosity. For me, travel is about broadening your horizons and seeing a completely new, unfamiliar world. We’ll get to know each other better on the trip. Do you already know which one?</p>
-      </div>
-    </div>
-    <h3 class="wm-h">Why we do this</h3>
+    <h3 class="wm-h">Why I do this</h3>
     <div class="wm-grid">
-      <div class="wm-i"><h3>Every trip is like a film</h3><p>After a trip it’s great to go back through the footage and relive it all. We bring a drone, a camera and phones, so you come home with as many memories as possible.</p></div>
-      <div class="wm-i"><h3>We are a crew</h3><p>We’re all about lightness, openness and friendship. After our trips we keep in touch, meet up, travel somewhere together again, help each other, discover new things and inspire one another.</p></div>
+      <div class="wm-i"><h3>Every trip is like a film</h3><p>After a trip it’s great to go back through the footage and relive it all. I bring a drone, a camera and a phone, so you come home with as many memories as possible.</p></div>
+      <div class="wm-i"><h3>We are a crew</h3><p>I’m all about lightness, openness and friendship. After our trips we keep in touch, meet up, travel somewhere together again, help each other, discover new things and inspire one another.</p></div>
       <div class="wm-i"><h3>Everyone is welcome here</h3><p>Whether it’s your first trip like this or not, you’ll definitely find your place here.</p></div>
     </div>
     <p class="wm-final">What matters most is the kindness we bring into the world.</p>
@@ -735,9 +730,9 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
     <div class="sec-head"><h2>FAQ</h2></div>
     <div class="faq-list">
 <details class="faq-i"><summary>What’s the weather like in February?</summary><p>Peak summer. Usually +25…28 °C and sunny during the day, cooler in the evening, often windy. The Atlantic is bracing, around +15 °C, but in False Bay the water warms up to about +20 °C, so that’s where we swim.</p></details>
-<details class="faq-i"><summary>How do I get there?</summary><p>There are no direct flights from Moscow; we fly with one or two connections, for example via Abu Dhabi, Dubai, Istanbul or Addis Ababa. On average about €900 return. We’ll help you find a convenient option and meet up with the group.</p></details>
-<details class="faq-i"><summary>How safe is it?</summary><p>Completely. We stay in the two calmest areas, drive our own cars and we’ve tested the route ourselves. We’re with you the whole trip.</p></details>
-<details class="faq-i"><summary>How do I pay locally?</summary><p>Russian bank cards don’t work in South Africa. Bring cash in dollars or euros and exchange it for rand locally, or use a card from a foreign bank. We’ll tell you how much to bring.</p></details>
+<details class="faq-i"><summary>How do I get there?</summary><p>There are no direct flights from Moscow; we fly with one or two connections, for example via Abu Dhabi, Dubai, Istanbul or Addis Ababa. On average about €900 return. I’ll help you find a convenient option and meet up with the group.</p></details>
+<details class="faq-i"><summary>How safe is it?</summary><p>Completely. We stay in the two calmest areas, drive our own cars and I’ve tested the route myself. I’m with you the whole trip.</p></details>
+<details class="faq-i"><summary>How do I pay locally?</summary><p>Russian bank cards don’t work in South Africa. Bring cash in dollars or euros and exchange it for rand locally, or use a card from a foreign bank. I’ll tell you how much to bring.</p></details>
 <details class="faq-i"><summary>Do I need a visa?</summary><p>Russian citizens can stay in South Africa visa-free for up to 90 days. You need a passport with two blank pages. For other passports, please check the rules for your country.</p></details>
 <details class="faq-i"><summary>Do I need to be fit?</summary><p>No. Walks, a couple of easy climbs and lots of beautiful roads. Anyone who likes walking will manage.</p></details>
     </div>
@@ -748,10 +743,10 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="wrap">
     <div class="sec-head">
       <h2>How to join</h2>
-      <p>3 of 8 places left. Message us and we’ll tell you everything that didn’t fit on this page.</p>
+      <p>Only 8 places. Message me and I’ll tell you everything that didn’t fit on this page.</p>
     </div>
     <ol class="steps">
-      <li><h3>Message us on Telegram</h3><p>We’ll share the details and answer your first questions.</p><a class="btn btn-light step-btn" href="https://t.me/xfufx?text=Hi%20Mark%21%0AMy%20name%20is%20%E2%80%A6%0AThe%20Cape%20Town%20trip%20on%20February%205%E2%80%9312%20caught%20my%20eye.%20Could%20you%20tell%20me%20how%20to%20join%3F%20%E2%98%BA%EF%B8%8F" target="_blank" rel="noopener">Message on Telegram</a></li>
+      <li><h3>Message me on Telegram</h3><p>I’ll share the details and answer your first questions.</p><a class="btn btn-light step-btn" href="https://t.me/xfufx?text=Hi%20Mark%21%0AMy%20name%20is%20%E2%80%A6%0AThe%20Cape%20Town%20trip%20on%20February%205%E2%80%9312%20caught%20my%20eye.%20Could%20you%20tell%20me%20how%20to%20join%3F%20%E2%98%BA%EF%B8%8F" target="_blank" rel="noopener">Message on Telegram</a></li>
       <li><h3>Let’s discuss the essentials</h3><p>Flights, accommodation, budget, what you expect from the trip.</p></li>
       <li><h3>An intro call</h3><p>Before booking we have a short call. It’s an important step that shows who’s coming along and whether everyone will feel comfortable together.</p></li>
       <li><h3>Pay the deposit</h3><p>50% secures your place.</p></li>
@@ -818,7 +813,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
 </a>
     </div>
     <div class="car-ctl tours-ctl">
-      <span class="count" id="toursg-count">1 / 9</span>
+      <span class="count" id="toursg-count">1 / 8</span>
       <div class="car-btns">
         <button class="circ" data-scroll="toursg" data-dir="-1" aria-label="Previous trip"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="circ" data-scroll="toursg" data-dir="1" aria-label="Next trip"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -872,8 +867,12 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   // счётчик галереи (мобайл)
   var gal = document.getElementById('gal'), galCount = document.getElementById('gal-count');
   gal.addEventListener('scroll', function(){ galCount.textContent = Math.min(idx(gal) + 1, gal.children.length) + ' / ' + gal.children.length; }, {passive:true});
-  ['whyg','toursg'].forEach(function(id){ var el = document.getElementById(id), c = document.getElementById(id + '-count'); if (!el || !c) return;
+  ['whyg'].forEach(function(id){ var el = document.getElementById(id), c = document.getElementById(id + '-count'); if (!el || !c) return;
     el.addEventListener('scroll', function(){ var k = idx(el); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) k = el.children.length - 1; c.textContent = Math.min(k + 1, el.children.length) + ' / ' + el.children.length; }, {passive:true}); });
+  // счётчик других поездок: какие карточки видно сейчас
+  (function(){ var el = document.getElementById('toursg'), c = document.getElementById('toursg-count'); if (!el || !c) return;
+    function upd(){ var n = el.children.length, s = step(el), vis = Math.max(1, Math.min(n, Math.floor((el.clientWidth - 20) / s))), a = Math.min(idx(el), n - vis); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) a = n - vis; c.textContent = (vis > 1 ? (a + 1) + '–' + (a + vis) : a + 1) + ' / ' + n; }
+    el.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd(); })();
   // точки маршрута
   var days = document.getElementById('days'), dots = document.getElementById('days-dots');
   for (var i = 0; i < days.children.length; i++) dots.appendChild(document.createElement('i'));
